@@ -1,0 +1,243 @@
+{
+  "tienda": "Bodega El Sol",
+  "productos": [
+    {
+      "sku": "ARZ-5K",
+      "nombre": "Arroz 5 kg",
+      "precio": 28.5,
+      "stock": 40,
+      "ventas_semana": 25,
+      "ventas_30d": 102,
+      "proveedor": "Molino Andino",
+      "descuento_pct": 0,
+      "estado": "ok",
+      "punto_reposicion": 23.2
+    },
+    {
+      "sku": "AZU-1K",
+      "nombre": "Azúcar 1 kg",
+      "precio": 4.2,
+      "stock": 60,
+      "ventas_semana": 30,
+      "ventas_30d": 118,
+      "proveedor": "AgroLima",
+      "descuento_pct": 0,
+      "estado": "ok",
+      "punto_reposicion": 23.6
+    },
+    {
+      "sku": "ACE-1L",
+      "nombre": "Aceite 1 L",
+      "precio": 9.8,
+      "stock": 8,
+      "ventas_semana": 12,
+      "ventas_30d": 48,
+      "proveedor": "PalmaSelva",
+      "descuento_pct": 0,
+      "estado": "bajo",
+      "punto_reposicion": 11.1
+    },
+    {
+      "sku": "LEC-1L",
+      "nombre": "Leche 1 L",
+      "precio": 4.5,
+      "stock": 25,
+      "ventas_semana": 20,
+      "ventas_30d": 81,
+      "proveedor": "Lácteos Junín",
+      "descuento_pct": 0,
+      "estado": "ok",
+      "punto_reposicion": 15.7
+    },
+    {
+      "sku": "HUE-12",
+      "nombre": "Huevos x12",
+      "precio": 7.0,
+      "stock": 15,
+      "ventas_semana": 18,
+      "ventas_30d": 72,
+      "proveedor": "Granja El Sol",
+      "descuento_pct": 0,
+      "estado": "ok",
+      "punto_reposicion": 14.1
+    },
+    {
+      "sku": "FID-500",
+      "nombre": "Fideos 500 g",
+      "precio": 3.2,
+      "stock": 50,
+      "ventas_semana": 22,
+      "ventas_30d": 90,
+      "proveedor": "Molino Andino",
+      "descuento_pct": 0,
+      "estado": "ok",
+      "punto_reposicion": 20.4
+    },
+    {
+      "sku": "ATU-170",
+      "nombre": "Atún 170 g",
+      "precio": 5.5,
+      "stock": 6,
+      "ventas_semana": 10,
+      "ventas_30d": 41,
+      "proveedor": "PescaPerú",
+      "descuento_pct": 0,
+      "estado": "critico",
+      "punto_reposicion": 10.7
+    },
+    {
+      "sku": "CAF-200",
+      "nombre": "Café 200 g",
+      "precio": 16.9,
+      "stock": 3,
+      "ventas_semana": 8,
+      "ventas_30d": 33,
+      "proveedor": "Café Chanchamayo",
+      "descuento_pct": 0,
+      "estado": "critico",
+      "punto_reposicion": 8.6
+    },
+    {
+      "sku": "GAL-150",
+      "nombre": "Galletas 150 g",
+      "precio": 2.5,
+      "stock": 45,
+      "ventas_semana": 15,
+      "ventas_30d": 60,
+      "proveedor": "DulcesPerú",
+      "descuento_pct": 0,
+      "estado": "ok",
+      "punto_reposicion": 13.9
+    },
+    {
+      "sku": "DET-1K",
+      "nombre": "Detergente 1 kg",
+      "precio": 12.0,
+      "stock": 20,
+      "ventas_semana": 9,
+      "ventas_30d": 36,
+      "proveedor": "LimpiaHogar",
+      "descuento_pct": 0,
+      "estado": "ok",
+      "punto_reposicion": 10.9
+    },
+    {
+      "sku": "JAB-90",
+      "nombre": "Jabón 90 g",
+      "precio": 2.0,
+      "stock": 70,
+      "ventas_semana": 12,
+      "ventas_30d": 49,
+      "proveedor": "LimpiaHogar",
+      "descuento_pct": 0,
+      "estado": "ok",
+      "punto_reposicion": 14.6
+    },
+    {
+      "sku": "PH-4R",
+      "nombre": "Papel higiénico x4",
+      "precio": 6.5,
+      "stock": 30,
+      "ventas_semana": 14,
+      "ventas_30d": 55,
+      "proveedor": "PapelAndino",
+      "descuento_pct": 0,
+      "estado": "ok",
+      "punto_reposicion": 13.0
+    },
+    {
+      "sku": "MER-SAU",
+      "nombre": "Mermelada de saúco",
+      "precio": 8.0,
+      "stock": 18,
+      "ventas_semana": 0,
+      "ventas_30d": 0,
+      "proveedor": "FrutasSelva",
+      "descuento_pct": 0,
+      "estado": "muerto",
+      "punto_reposicion": 0.0
+    }
+  ],
+  "pedidos": [
+    {
+      "id": 1041,
+      "cliente": "Lucía",
+      "items": [
+        [
+          "CAF-200",
+          2
+        ],
+        [
+          "ARZ-5K",
+          1
+        ]
+      ],
+      "total": 62.3,
+      "estado": "en camino",
+      "prometido": "ayer",
+      "canal": "WhatsApp"
+    },
+    {
+      "id": 1042,
+      "cliente": "Juan",
+      "items": [
+        [
+          "ACE-1L",
+          3
+        ]
+      ],
+      "total": 29.4,
+      "estado": "preparando",
+      "prometido": "hoy",
+      "canal": "Web"
+    },
+    {
+      "id": 1043,
+      "cliente": "María",
+      "items": [
+        [
+          "DET-1K",
+          1
+        ]
+      ],
+      "total": 12.0,
+      "estado": "entregado",
+      "prometido": "ayer",
+      "canal": "Tienda"
+    },
+    {
+      "id": 1044,
+      "cliente": "Carlos",
+      "items": [
+        [
+          "ARZ-5K",
+          2
+        ]
+      ],
+      "total": 57.0,
+      "estado": "pendiente",
+      "prometido": "hoy",
+      "canal": "WhatsApp"
+    },
+    {
+      "id": 1045,
+      "cliente": "Ana",
+      "items": [
+        [
+          "ATU-170",
+          2
+        ]
+      ],
+      "total": 11.0,
+      "estado": "enviado",
+      "prometido": "hoy",
+      "canal": "Web"
+    }
+  ],
+  "zonas_envio": {
+    "Pichanaki": 0,
+    "La Merced": 5,
+    "Satipo": 8,
+    "Sangani": 6
+  }
+}

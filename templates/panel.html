@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bodega El Sol — Agente autónomo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b1220; color: #e6edf3; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; padding: 18px; }
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  h1 { font-size: 26px; }
+  h1 span { color: #22c55e; }
+  .sub { color: #8b98a9; font-size: 13px; margin-top: 2px; }
+  .live { display: inline-flex; align-items: center; gap: 6px; background: #14532d; color: #bbf7d0; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .live i { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; display: inline-block; animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  button { background: #22c55e; color: #052e12; border: 0; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; }
+  button:disabled { opacity: .5; cursor: default; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: #111c30; border: 1px solid #1e2d47; border-radius: 12px; padding: 14px; }
+  .kpi .n { font-size: 26px; font-weight: 800; }
+  .kpi .l { color: #8b98a9; font-size: 12px; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: start; }
+  .card { background: #111c30; border: 1px solid #1e2d47; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .card h2 { font-size: 15px; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: #8b98a9; font-weight: 600; padding: 6px 4px; border-bottom: 1px solid #1e2d47; }
+  td { padding: 7px 4px; border-bottom: 1px solid #16233a; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .ok { background: #14532d; color: #bbf7d0; }
+  .bajo { background: #713f12; color: #fde68a; }
+  .critico { background: #7f1d1d; color: #fecaca; }
+  .muerto { background: #3b0764; color: #e9d5ff; }
+  .agotado { background: #7f1d1d; color: #fecaca; }
+  .dec { border-left: 3px solid #22c55e; background: #0e1a2c; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .dec.alerta { border-left-color: #ef4444; }
+  .dec.descuento { border-left-color: #a855f7; }
+  .dec.respuesta { border-left-color: #38bdf8; }
+  .dec.pedido_listo { border-left-color: #f59e0b; }
+  .dec b { font-size: 14px; }
+  .dec .pasos { font-size: 12.5px; color: #b7c2d0; margin-top: 6px; line-height: 1.5; }
+  .dec .pasos span { color: #22c55e; font-weight: 700; }
+  .msg { margin-bottom: 9px; font-size: 13.5px; line-height: 1.45; }
+  .msg .q { color: #8b98a9; font-size: 11.5px; font-weight: 700; }
+  .msg.cliente { background: #16233a; border-radius: 10px 10px 10px 2px; padding: 8px 11px; }
+  .msg.agente { background: #0e2a18; border-radius: 10px 10px 2px 10px; padding: 8px 11px; margin-left: 22px; }
+  .alert { background: #450a0a; border: 1px solid #7f1d1d; color: #fecaca; border-radius: 8px; padding: 9px 12px; font-size: 13px; margin-bottom: 8px; }
+  .empty { color: #8b98a9; font-size: 13px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🏪 Bodega <span>El Sol</span> — Agente autónomo</h1>
+    <div class="sub">El agente vigila ventas, stock y envíos, responde clientes y explica cada decisión. <span id="gemini"></span></div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <span class="live"><i></i> EN VIVO · <span id="reloj">08:00</span></span>
+    <button id="btnDia" onclick="iniciarDia()">▶ Iniciar día en vivo</button>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="n" id="kVentas">S/ 0</div><div class="l">Ventas del día</div></div>
+  <div class="kpi"><div class="n" id="kDec">0</div><div class="l">Decisiones del agente</div></div>
+  <div class="kpi"><div class="n" id="kMsg">0</div><div class="l">Mensajes respondidos</div></div>
+  <div class="kpi"><div class="n" id="kAlert">0</div><div class="l">Alertas al dueño</div></div>
+</div>
+
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2>📦 Stock en tiempo real</h2>
+      <table><thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Ventas/sem</th><th>Estado</th></tr></thead>
+      <tbody id="stock"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>🧠 Mente del agente — cada decisión explicada</h2>
+      <div id="decisiones"><p class="empty">El agente aún no ha tomado decisiones. Inicia el día en vivo.</p></div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>💬 Chat con clientes</h2>
+      <div id="chat"><p class="empty">Sin mensajes todavía.</p></div>
+    </div>
+    <div class="card">
+      <h2>🚨 Alertas al dueño</h2>
+      <div id="alertas"><p class="empty">Sin alertas.</p></div>
+    </div>
+    <div class="card">
+      <h2>🛒 Órdenes de compra creadas por el agente</h2>
+      <div id="ordenes"><p class="empty">Sin órdenes todavía.</p></div>
+    </div>
+    <div class="card">
+      <h2>📋 Pedidos</h2>
+      <div id="pedidos"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const EMOJI = {reposicion:'📦', descuento:'🏷️', alerta:'🚨', respuesta:'💬', pedido_listo:'🚚'};
+function hora(min){ return String(8 + Math.floor(min/60)).padStart(2,'0') + ':' + String(min%60).padStart(2,'0'); }
+async function refrescar(){
+  try {
+    const r = await fetch('/api/estado'); const e = await r.json();
+    document.getElementById('reloj').textContent = hora(e.minuto || 0);
+    document.getElementById('kVentas').textContent = 'S/ ' + (e.ventas_dia || 0).toFixed(2);
+    document.getElementById('kDec').textContent = e.decisiones_total || 0;
+    document.getElementById('kMsg').textContent = (e.decisiones||[]).filter(d=>d.tipo==='respuesta').length;
+    document.getElementById('kAlert').textContent = (e.alertas||[]).length;
+    document.getElementById('gemini').textContent = e.usa_gemini ? '· Redacción con Gemini ✨' : '· Redacción con plantillas';
+    document.getElementById('stock').innerHTML = (e.productos||[]).map(p =>
+      `<tr><td>${p.nombre}${p.descuento_pct?` <span class="pill muerto">−${p.descuento_pct}%</span>`:''}</td><td>S/ ${p.precio.toFixed(2)}</td><td>${p.stock}</td><td>${p.ventas_semana}</td><td><span class="pill ${p.estado}">${p.estado.toUpperCase()}</span></td></tr>`).join('');
+    const decs = (e.decisiones||[]).slice().reverse();
+    document.getElementById('decisiones').innerHTML = decs.length ? decs.map(d =>
+      `<div class="dec ${d.tipo}"><b>${EMOJI[d.tipo]||'•'} ${d.titulo}</b><div class="pasos"><span>SENTIR:</span> ${d.sentir}<br><span>PENSAR:</span> ${d.pensar}<br><span>ACTUAR:</span> ${d.accion}<br><span>EXPLICAR:</span> ${d.explicar}</div></div>`).join('') : '<p class="empty">El agente aún no ha tomado decisiones.</p>';
+    document.getElementById('chat').innerHTML = (e.chat||[]).length ? (e.chat||[]).map(m =>
+      `<div class="msg ${m.tipo}"><div class="q">${m.tipo==='agente'?'🤖 BODEGA EL SOL':'👤 '+m.quien}</div>${m.texto}</div>`).join('') : '<p class="empty">Sin mensajes todavía.</p>';
+    document.getElementById('alertas').innerHTML = (e.alertas||[]).length ? (e.alertas||[]).map(a => `<div class="alert">🚨 ${a.texto}</div>`).join('') : '<p class="empty">Sin alertas.</p>';
+    document.getElementById('ordenes').innerHTML = (e.ordenes_compra||[]).length ? (e.ordenes_compra||[]).map(o =>
+      `<div class="msg">📦 ${o.cantidad} × ${o.producto} → ${o.proveedor} · S/ ${o.costo_estimado} · <b>${o.estado}</b></div>`).join('') : '<p class="empty">Sin órdenes todavía.</p>';
+    const EST = {atrasado_avisado:'atrasado ⚠️'};
+    document.getElementById('pedidos').innerHTML = (e.pedidos||[]).map(p =>
+      `<div class="msg">#${p.id} · ${p.cliente} · S/ ${p.total} · <b>${EST[p.estado]||p.estado}</b> (prometido: ${p.prometido})</div>`).join('');
+    if ((e.minuto||0) >= 100) document.getElementById('btnDia').disabled = false;
+  } catch(err) {}
+}
+async function iniciarDia(){
+  document.getElementById('btnDia').disabled = true;
+  await fetch('/api/iniciar', {method:'POST'});
+}
+refrescar(); setInterval(refrescar, 2000);
+</script>
+</body>
+</html>

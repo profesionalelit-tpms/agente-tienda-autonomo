@@ -1,0 +1,238 @@
+{
+  "ventas_dia": 239.2,
+  "decisiones_total": 13,
+  "decisiones_por_tipo": {
+    "reposicion": 4,
+    "descuento": 1,
+    "alerta": 1,
+    "pedido_listo": 1,
+    "respuesta": 6
+  },
+  "mensajes_respondidos": 6,
+  "ordenes_compra": 4,
+  "alertas": 1,
+  "decisiones": [
+    {
+      "tipo": "reposicion",
+      "titulo": "Reponer Aceite 1 L",
+      "sentir": "Vi que quedan 8 unidades de Aceite 1 L y vende 12/semana.",
+      "pensar": "El punto de reposición es 11 (demanda de 3 días de espera + colchón). 8 ya está por debajo: se acaba en 4 días.",
+      "accion": "Creé orden de compra: 24 unidades a PalmaSelva (costo estimado S/ 164.64).",
+      "explicar": "Reponiendo Aceite 1 L porque quedan 8 y vende 12 por semana: sin pedido, se agota antes de que llegue el proveedor."
+    },
+    {
+      "tipo": "reposicion",
+      "titulo": "Reponer Atún 170 g",
+      "sentir": "Vi que quedan 6 unidades de Atún 170 g y vende 10/semana.",
+      "pensar": "El punto de reposición es 11 (demanda de 4 días de espera + colchón). 6 ya está por debajo: se acaba en 4 días.",
+      "accion": "Creé orden de compra: 20 unidades a PescaPerú (costo estimado S/ 77.00).",
+      "explicar": "Reponiendo Atún 170 g porque quedan 6 y vende 10 por semana: sin pedido, se agota antes de que llegue el proveedor."
+    },
+    {
+      "tipo": "reposicion",
+      "titulo": "Reponer Café 200 g",
+      "sentir": "Vi que quedan 3 unidades de Café 200 g y vende 8/semana.",
+      "pensar": "El punto de reposición es 9 (demanda de 4 días de espera + colchón). 3 ya está por debajo: se acaba en 2 días.",
+      "accion": "Creé orden de compra: 16 unidades a Café Chanchamayo (costo estimado S/ 189.28).",
+      "explicar": "Reponiendo Café 200 g porque quedan 3 y vende 8 por semana: sin pedido, se agota antes de que llegue el proveedor."
+    },
+    {
+      "tipo": "descuento",
+      "titulo": "Oferta: Mermelada de saúco −20%",
+      "sentir": "Vi que Mermelada de saúco no se vendió ni una vez en 30 días y hay 18 unidades paradas.",
+      "pensar": "Stock parado = plata dormida. Un 20% de descuento mueve el producto antes de que caduque y libera el estante.",
+      "accion": "Puse Mermelada de saúco en oferta −20% (S/ 8.00 → S/ 6.40) y lo publiqué en el chat.",
+      "explicar": "En oferta Mermelada de saúco porque lleva 30 días sin venderse: mejor venderlo con descuento que tenerlo parado ocupando plata."
+    },
+    {
+      "tipo": "alerta",
+      "titulo": "Envío atrasado: pedido #1041",
+      "sentir": "Vi que el pedido #1041 de Lucía se prometió para ayer y todavía está en camino.",
+      "pensar": "Un cliente esperando sin noticias es un cliente que no vuelve. Avisar primero al dueño y luego al cliente con una fecha nueva cuesta menos que perderlo.",
+      "accion": "Alerté al dueño y avisé al cliente con nueva fecha (mañana) y envío sin costo.",
+      "explicar": "El pedido #1041 se atrasó: avisé al dueño y al cliente antes de que reclamara, con nueva fecha y sin costo extra."
+    },
+    {
+      "tipo": "pedido_listo",
+      "titulo": "Pedido #1042 enviado",
+      "sentir": "Vi que el pedido #1042 de Juan estaba en 'preparando' y ya hay stock para armarlo.",
+      "pensar": "Cada minuto que un pedido espera es un minuto que el cliente duda. Si hay stock, sale ahora.",
+      "accion": "Desconté el stock, marqué el pedido como enviado y avisé a Juan.",
+      "explicar": "El pedido #1042 ya salió: había stock y estaba listo, así que lo envié y avisé al cliente en el acto."
+    },
+    {
+      "tipo": "respuesta",
+      "titulo": "Respondí a María: Consulta de stock",
+      "sentir": "Vi un mensaje nuevo de María: «Hola, ¿tienen arroz de 5 kilos?»",
+      "pensar": "Arroz 5 kg disponible, stock 40.",
+      "accion": "Respondí por WhatsApp: «¡Hola María! Sí, tenemos Arroz 5 kg a S/ 28.50. ¿Cuántas te separo?»",
+      "explicar": "Respondí a María en menos de un minuto: un cliente con respuesta rápida compra, uno ignorado se va a otra tienda."
+    },
+    {
+      "tipo": "respuesta",
+      "titulo": "Respondí a Juan: Estado de pedido",
+      "sentir": "Vi un mensaje nuevo de Juan: «¿Cuándo llega mi pedido 1042?»",
+      "pensar": "Pedido #1042 estado: enviado.",
+      "accion": "Respondí por WhatsApp: «¡Hola Juan! Tu pedido #1042 ya va en camino. Total S/ 29.40. ¡Gracias por tu compra!»",
+      "explicar": "Respondí a Juan en menos de un minuto: un cliente con respuesta rápida compra, uno ignorado se va a otra tienda."
+    },
+    {
+      "tipo": "reposicion",
+      "titulo": "Reponer Huevos x12",
+      "sentir": "Vi que quedan 10 unidades de Huevos x12 y vende 18/semana.",
+      "pensar": "El punto de reposición es 14 (demanda de 2 días de espera + colchón). 10 ya está por debajo: se acaba en 3 días.",
+      "accion": "Creé orden de compra: 36 unidades a Granja El Sol (costo estimado S/ 176.40).",
+      "explicar": "Reponiendo Huevos x12 porque quedan 10 y vende 18 por semana: sin pedido, se agota antes de que llegue el proveedor."
+    },
+    {
+      "tipo": "respuesta",
+      "titulo": "Respondí a Lucía: Consulta de ofertas",
+      "sentir": "Vi un mensaje nuevo de Lucía: «¿El café tiene alguna oferta?»",
+      "pensar": "Oferta activa: Mermelada de saúco −20%.",
+      "accion": "Respondí por WhatsApp: «¡Hola Lucía! Sí, hoy tenemos Mermelada de saúco con 20% de descuento: S/ 6.40 en vez de S/ 8.00. ¿Te separo una?»",
+      "explicar": "Respondí a Lucía en menos de un minuto: un cliente con respuesta rápida compra, uno ignorado se va a otra tienda."
+    },
+    {
+      "tipo": "respuesta",
+      "titulo": "Respondí a Carlos: Consulta de envíos",
+      "sentir": "Vi un mensaje nuevo de Carlos: «¿Hacen envíos a La Merced? ¿Cuánto cuesta?»",
+      "pensar": "Consulta de envío a La Merced, costo S/ 5.00.",
+      "accion": "Respondí por WhatsApp: «¡Hola Carlos! Sí, llevamos a La Merced: el envío cuesta S/ 5.00 y llega el mismo día si pides antes de las 4 pm. ¿Qué te llevamos?»",
+      "explicar": "Respondí a Carlos en menos de un minuto: un cliente con respuesta rápida compra, uno ignorado se va a otra tienda."
+    },
+    {
+      "tipo": "respuesta",
+      "titulo": "Respondí a Ana: Consulta de stock",
+      "sentir": "Vi un mensaje nuevo de Ana: «Quiero 2 aceites, ¿tienen stock?»",
+      "pensar": "Aceite 1 L con stock bajo (3).",
+      "accion": "Respondí por WhatsApp: «¡Hola Ana! Sí, tenemos Aceite 1 L a S/ 9.80. Quedan pocas (3 unidades), ¿te separo una?»",
+      "explicar": "Respondí a Ana en menos de un minuto: un cliente con respuesta rápida compra, uno ignorado se va a otra tienda."
+    },
+    {
+      "tipo": "respuesta",
+      "titulo": "Respondí a Pedro: Consulta de horario",
+      "sentir": "Vi un mensaje nuevo de Pedro: «¿A qué hora cierran hoy?»",
+      "pensar": "Horario de atención de la tienda.",
+      "accion": "Respondí por WhatsApp: «¡Hola! Atendemos de lunes a sábado de 8:00 a 20:00 y domingo de 9:00 a 14:00. ¡Te esperamos! »",
+      "explicar": "Respondí a Pedro en menos de un minuto: un cliente con respuesta rápida compra, uno ignorado se va a otra tienda."
+    }
+  ],
+  "eventos": [
+    {
+      "minuto": 8,
+      "tipo": "mensaje",
+      "remitente": "María",
+      "texto": "Hola, ¿tienen arroz de 5 kilos?"
+    },
+    {
+      "minuto": 12,
+      "tipo": "venta",
+      "sku": "ACE-1L",
+      "producto": "Aceite 1 L",
+      "cantidad": 2,
+      "monto": 19.6,
+      "canal": "Tienda",
+      "stock_restante": 3
+    },
+    {
+      "minuto": 18,
+      "tipo": "venta",
+      "sku": "LEC-1L",
+      "producto": "Leche 1 L",
+      "cantidad": 4,
+      "monto": 18.0,
+      "canal": "WhatsApp",
+      "stock_restante": 21
+    },
+    {
+      "minuto": 22,
+      "tipo": "mensaje",
+      "remitente": "Juan",
+      "texto": "¿Cuándo llega mi pedido 1042?"
+    },
+    {
+      "minuto": 28,
+      "tipo": "venta",
+      "sku": "HUE-12",
+      "producto": "Huevos x12",
+      "cantidad": 5,
+      "monto": 35.0,
+      "canal": "Tienda",
+      "stock_restante": 10
+    },
+    {
+      "minuto": 35,
+      "tipo": "mensaje",
+      "remitente": "Lucía",
+      "texto": "¿El café tiene alguna oferta?"
+    },
+    {
+      "minuto": 41,
+      "tipo": "venta",
+      "sku": "ARZ-5K",
+      "producto": "Arroz 5 kg",
+      "cantidad": 3,
+      "monto": 85.5,
+      "canal": "Web",
+      "stock_restante": 37
+    },
+    {
+      "minuto": 48,
+      "tipo": "mensaje",
+      "remitente": "Carlos",
+      "texto": "¿Hacen envíos a La Merced? ¿Cuánto cuesta?"
+    },
+    {
+      "minuto": 55,
+      "tipo": "venta",
+      "sku": "CAF-200",
+      "producto": "Café 200 g",
+      "cantidad": 1,
+      "monto": 16.9,
+      "canal": "Tienda",
+      "stock_restante": 2
+    },
+    {
+      "minuto": 62,
+      "tipo": "mensaje",
+      "remitente": "Ana",
+      "texto": "Quiero 2 aceites, ¿tienen stock?"
+    },
+    {
+      "minuto": 68,
+      "tipo": "venta",
+      "sku": "AZU-1K",
+      "producto": "Azúcar 1 kg",
+      "cantidad": 6,
+      "monto": 25.2,
+      "canal": "Tienda",
+      "stock_restante": 54
+    },
+    {
+      "minuto": 75,
+      "tipo": "mensaje",
+      "remitente": "Pedro",
+      "texto": "¿A qué hora cierran hoy?"
+    },
+    {
+      "minuto": 82,
+      "tipo": "venta",
+      "sku": "HUE-12",
+      "producto": "Huevos x12",
+      "cantidad": 4,
+      "monto": 28.0,
+      "canal": "WhatsApp",
+      "stock_restante": 6
+    },
+    {
+      "minuto": 90,
+      "tipo": "venta",
+      "sku": "ATU-170",
+      "producto": "Atún 170 g",
+      "cantidad": 2,
+      "monto": 11.0,
+      "canal": "Web",
+      "stock_restante": 4
+    }
+  ]
+}
