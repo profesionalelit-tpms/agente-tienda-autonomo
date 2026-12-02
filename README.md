@@ -2,7 +2,7 @@
 
 **No es un auditor que solo detecta problemas. Es un empleado digital que VE, PIENSA, ACTÚA y EXPLICA cada decisión — y atiende la tienda mientras el dueño duerme.**
 
-![Panel del agente](captura-panel.png)
+![Panel del agente](captura-panel.jpg)
 
 ## ¿Qué hace?
 
